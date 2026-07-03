@@ -1,0 +1,55 @@
+users = {
+    "admin": "1234",
+    "user": "password"
+}
+
+def register():
+    print("\n--- Register ---")
+    username = input("Enter new username: ")
+    
+    if username in users:
+        print("Username already exists!")
+        return
+    
+    password = input("Enter new password: ")
+    users[username] = password
+    print("Registration successful!\n")
+
+
+def login():
+    print("\n--- Login ---")
+    attempts = 3
+
+    while attempts > 0:
+        username = input("Username: ")
+        password = input("Password: ")
+
+        if username in users and users[username] == password:
+            print(f"✅ Welcome, {username}! Login successful.\n")
+            return True
+        else:
+            attempts -= 1
+            print(f"❌ Invalid credentials. Attempts left: {attempts}")
+
+    print("🚫 Too many failed attempts. Access denied.\n")
+    return False
+
+
+def main():
+    while True:
+        print("===== LOGIN SYSTEM =====")
+        print("1. Login")
+        print("2. Register")
+        print("3. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            login()
+        elif choice == "2":
+            register()
+        elif choice == "3":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Try again.\n")
